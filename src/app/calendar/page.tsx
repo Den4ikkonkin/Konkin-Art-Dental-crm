@@ -142,7 +142,11 @@ export default function Page() {
                 <b className="calendar-num">{i + 1}</b>
                 {!!count && (
                   <span className="calendar-names">
-                    {row!.names.map((n) => <em key={n}>{n}</em>)}
+                    {/* V-06: ячейка 45px вмещает одно имя. Раньше сюда печатались
+                        все имена месяца — они склеивались в «Емельянов О ДКурепина Т В»
+                        и обрезались на середине фамилии. */}
+                    <em>{row!.names[0]}</em>
+                    {row!.names.length > 1 && <em className="calendar-more">+{row!.names.length - 1}</em>}
                   </span>
                 )}
               </button>

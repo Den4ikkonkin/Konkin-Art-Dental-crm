@@ -13,7 +13,7 @@ REQUIRED = {
     '3  Верхняя панель':           '.topbar-title > div { display: none',
     '4  Карточки нарядов':         'grid-template-rows: auto auto auto',
     '4  Карточка: один столбец':   'grid-template-columns: minmax(0, 1fr) !important',
-    '4  Дуга 88px':                '.oc-teeth { height: 88px',
+    '4  Дуга 88px':                '--oc-arc-h:88px',
     '5  Таблицы':                  'overscroll-behavior-x: contain',
     '6  Фильтры/статус':           '.status-select {',
     '7  Очередь 2 в ряд':          '.queue-grid { display: grid',
@@ -37,7 +37,15 @@ except FileNotFoundError:
     sys.exit(1)
 
 opens, closes = s.count('{'), s.count('}')
-missing = [(name, marker) for name, marker in REQUIRED.items() if marker not in s]
+def squash(t):
+    # mobile.css пишется в минифицированном виде (`.btn,.btn.small{`), а маркеры
+    # в этом файле записаны с пробелами (`.btn, .btn.small {`). Из-за этого все
+    # 17 проверок падали ложно и гейт в CI был всегда красным. Сравниваем без
+    # пробелов — тогда проверка ловит реальную потерю секции, а не форматирование.
+    return ''.join(t.split())
+
+flat = squash(s)
+missing = [(name, marker) for name, marker in REQUIRED.items() if squash(marker) not in flat]
 
 print(f'файл:   {path}')
 print(f'строк:  {len(s.splitlines())}')

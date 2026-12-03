@@ -25,7 +25,7 @@ h2{font-size:14px}
 @media (max-width:700px){.page-heading{display:block;margin-bottom:12px}
 .page-heading .eyebrow{display:none}
 .page-heading h1{font-size:20px;line-height:1.2;margin:0 0 4px}
-.page-heading p{font-size:11.5px;line-height:1.45;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-heading p{font-size:11.5px;line-height:1.45;margin:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;white-space:normal}
 }
 @media (max-width:700px){.topbar{height:auto;min-height:60px;padding:8px 12px;gap:8px;flex-wrap:nowrap;align-items:center}
 .topbar-title>div{display:none}
@@ -45,15 +45,16 @@ h2{font-size:14px}
 .oc-head h3{font-size:11px !important;line-height:1.2 !important;margin:0 !important;display:-webkit-box !important;-webkit-line-clamp:1;line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;white-space:normal !important}
 .oc-top{grid-template-columns:minmax(0,1fr) !important;height:auto !important}
 .oc-rail{display:none !important}
-.oc-teeth{height:88px !important}
-.oc-teeth>*{height:88px !important}
-.oc-teeth svg{height:88px !important;max-height:88px !important;width:auto !important;max-width:100% !important}
+html body .oc-teeth{--oc-arc-h:88px}
+.oc-teeth svg{width:auto !important;max-width:100% !important}
 .oc-info{gap:3px !important}
 .oc-row{display:grid !important;grid-template-columns:minmax(0,1fr) !important;height:auto !important;gap:3px !important}
-.oc-row .paid-toggle,.oc-row .paid-toggle.compact{width:100% !important;max-width:100% !important;height:24px !important;font-size:9.5px !important;padding:2px 6px !important;justify-content:flex-start !important}
-.oc-row select.status,select.status.compact{width:100% !important;min-width:0 !important;height:24px !important;font-size:9.5px !important;padding:0 4px !important}
+.oc-row .paid-toggle,.oc-row .paid-toggle.compact{width:100% !important;max-width:100% !important;padding:2px 6px !important;justify-content:flex-start !important}
+.oc-row select.status,select.status.compact{width:100% !important;min-width:0 !important;padding:0 4px !important}
 .paid-toggle-box{width:13px !important;height:13px !important;flex:0 0 13px !important}
 .oc-mini{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;height:auto !important;gap:2px 4px !important;font-size:9.5px !important;margin:0 !important}
+.oc-row .paid-toggle{position:relative}
+.oc-row .paid-toggle::after{content:"";position:absolute;inset:-7px -2px 0}
 .oc-mini dt{display:none !important}
 .oc-mini dd{font-size:9.5px !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oc-mini>div{min-width:0}
@@ -74,6 +75,7 @@ h2{font-size:14px}
 .status-select{width:100%;height:44px;padding:0 10px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2,#1c232b);color:var(--text)}
 .orders-tools{display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:6px !important;margin-bottom:8px !important}
 .orders-tools .search{grid-column:1 / -1}
+.search input,.search-inline input,.orders-tools .search input{font-size:16px !important}
 .pills{gap:4px;padding:3px}
 .pills button{height:44px;min-height:44px;min-width:44px;padding:0 12px;font-size:12px;border-radius:8px}
 .archive-bar{display:flex !important;align-items:center;justify-content:space-between;gap:6px;padding:0;border:0 !important;background:none !important}
@@ -97,9 +99,11 @@ h2{font-size:14px}
 @media (max-width:700px){.calendar-grid,.payment-grid{gap:4px}
 .calendar-day,.payment-grid .calendar-day{aspect-ratio:1 / 1;min-height:0;height:auto;padding:3px;border-radius:4px;justify-content:center;align-items:center;gap:1px;text-align:center;overflow:hidden;transform:none !important}
 .calendar-day b.calendar-num{font-size:10px;line-height:1}
-.calendar-day .payment-sum,.calendar-day span{font-size:7.5px;line-height:1.1;max-width:100%;letter-spacing:-.1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-day .payment-sum,.calendar-day span{font-size:9px;line-height:1.15;max-width:100%;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calendar-names em{font-size:8.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calendar-names .calendar-more{font-size:8px;opacity:.75;letter-spacing:0}
 .calendar-day::before,.calendar-day::after{display:none}
-.weekday{font-size:9.5px;padding:2px 0}
+.weekday{font-size:11px;padding:2px 0}
 .payment-detail{padding:10px}
 .payment-detail h3{font-size:12px}
 .payment-detail li{font-size:11px;padding:6px 0}
@@ -176,15 +180,13 @@ h2{font-size:14px}
 @media (max-width:700px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .metric{padding:12px;border-radius:13px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between}
 .metric strong{font-size:21px}
-.metric>span{font-size:10px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.metric>span{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 @media (max-width:380px){.btn,.btn.small{font-size:12px;padding:0 11px}
 .page-heading h1{font-size:19px}
 .panel{padding:12px}
 .topbar .icon-btn,.topbar .nav-toggle{width:42px;min-width:42px;height:42px;flex-basis:42px}
-.oc-teeth{height:78px !important}
-.oc-teeth>*{height:78px !important}
-.oc-teeth svg{height:78px !important;max-height:78px !important}
+html body .oc-teeth{--oc-arc-h:78px}
 .oc-doctor{height:22px !important;min-height:22px !important;font-size:9.5px !important}
 .oc-doctor-name{font-size:9.5px !important}
 .oc-mini dd,.oc-mini{font-size:9px !important}
@@ -192,16 +194,14 @@ h2{font-size:14px}
 .queue-card{padding:9px 10px}
 .queue-card .queue-name{font-size:10.5px}
 .calendar-day b.calendar-num{font-size:9px}
-.calendar-day span{font-size:6.5px}
+.calendar-day span{font-size:8px}
 .patient-stats small{font-size:9px}
 .patient-stats b{font-size:11px}
 .designer-grid{grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr) !important}
 .tooth-chart svg{max-height:260px !important}
 }
 @media (max-width:900px) and (orientation:landscape) and (max-height:480px){.oc-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
-.oc-teeth{height:84px !important}
-.oc-teeth>*{height:84px !important}
-.oc-teeth svg{height:84px !important;max-height:84px !important}
+html body .oc-teeth{--oc-arc-h:84px}
 .queue-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
 .work-tiles{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
@@ -226,7 +226,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;fo
 @media (max-width:700px){
 .sidebar>nav .nav{min-height:44px;padding-top:0;padding-bottom:0;display:flex;align-items:center}
 .table-wrap td{padding-top:6px;padding-bottom:6px}
-.table-wrap td a b{display:inline-flex;align-items:center;min-height:28px;font-size:12px}
+.table-wrap td a b{display:inline-flex;align-items:center;min-height:34px;font-size:12px}
 .paid-check{width:30px;height:30px;min-width:30px}
 .oc-row select.status,select.status.compact{height:30px !important;font-size:10.5px !important}
 .oc-row .paid-toggle,.oc-row .paid-toggle.compact{height:30px !important;font-size:10px !important}

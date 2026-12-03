@@ -73,9 +73,16 @@
   height: 250px;
 }
 .oc-teeth {
+  /* V-02: высота дуги задаётся переменной. Раньше здесь стоял height: 250px,
+     а mobile.css пытался перебить его height: 88px !important — но файл наряда
+     грузится ПОСЛЕ app-CSS, и при равной специфичности и равном !important
+     побеждал 250px. SVG рисовался 250px внутри 88px бокса с overflow: hidden —
+     дуга была обрезана на две трети. Переменная наследуется и решает спор
+     без !important. */
+  --oc-arc-h: 250px;
   min-width: 0;
   width: 100%;
-  height: 250px;
+  height: var(--oc-arc-h);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -85,9 +92,9 @@
 .oc-teeth svg {
   display: block;
   width: auto !important;
-  height: 250px !important;
+  height: var(--oc-arc-h) !important;
   max-width: 100% !important;
-  max-height: 250px !important;
+  max-height: var(--oc-arc-h) !important;
   margin: 0 auto;
   overflow: visible;
 }
