@@ -148,7 +148,7 @@ html body .oc-teeth{--oc-arc-h:88px}
 .designer-grid .panel{padding:8px !important;min-height:0 !important;border-radius:12px;min-width:0}
 .designer-grid .panel-heading{margin-bottom:6px;gap:4px;flex-wrap:nowrap}
 .designer-grid .panel-heading h2{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.designer-grid .step{width:18px;height:18px;font-size:9px}
+.designer-grid .step{width:auto;min-width:22px;height:18px;padding:0 5px;font-size:9px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:0 0 auto;box-sizing:border-box}
 .designer-grid .panel-heading .badge{font-size:8.5px;padding:2px 5px}
 .designer-grid .note{display:none}
 .work-tiles{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:4px !important;margin-top:4px !important}
