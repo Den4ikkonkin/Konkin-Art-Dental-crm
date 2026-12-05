@@ -105,6 +105,15 @@ def step_report(page, tag, expect_shown):
     return st
 
 
+def sheet_closed(page, timeout=4000):
+    """vaul закрывает шторку с анимацией — ждём состояние, а не считаем кадр."""
+    try:
+        page.wait_for_selector(".sheet-content", state="hidden", timeout=timeout)
+        return True
+    except Exception:
+        return False
+
+
 def login(page):
     """Вход в приложение. Разметку не угадываем: ищем поле пароля.
     После отправки формы возвращаемся на /orders/new — логин может увести на главную."""
@@ -158,7 +167,7 @@ with sync_playwright() as p:
         opts.nth(1).click()
         page.wait_for_timeout(600)
         check("шторка закрылась после выбора",
-              page.locator('.sheet-content:visible').count() == 0)
+              sheet_closed(page))
         picked = page.locator('[data-wiz="0"] .sheet-trigger').first.inner_text().strip()
         check("пациент попал в поле", bool(picked) and "Новый" not in picked, picked[:32])
 
@@ -171,7 +180,7 @@ with sync_playwright() as p:
         days.nth(20).click()
         page.wait_for_timeout(500)
         check("шторка даты закрылась",
-              page.locator('.sheet-content:visible').count() == 0)
+              sheet_closed(page))
     else:
         check("на мобиле должна быть шторка, а не нативный select", False, "нет .sheet-trigger")
         sel = page.locator('[data-wiz="0"] select').first
