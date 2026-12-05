@@ -106,14 +106,21 @@ def step_report(page, tag, expect_shown):
 
 
 def login(page):
+    """Вход в приложение. Разметку не угадываем: ищем поле пароля.
+    После отправки формы возвращаемся на /orders/new — логин может увести на главную."""
     page.goto(BASE + "/orders/new", wait_until="domcontentloaded")
-    page.wait_for_selector(".auth-card, .order-wiz", timeout=30000)
-    if page.locator(".auth-card").count():
-        page.fill(".auth-card input[type=text]", LOGIN)
-        page.fill(".auth-card input[type=password]", PASSWORD)
-        page.click(".auth-card button[type=submit]")
-        page.wait_for_selector(".order-wiz", timeout=30000)
-    page.wait_for_timeout(500)
+    page.wait_for_selector(".order-wiz, input[type=password]", timeout=30000, state="attached")
+    if page.locator(".order-wiz").count():
+        page.wait_for_timeout(500)
+        return
+    page.locator("input[name=login], input[type=text]").first.fill(LOGIN)
+    page.locator("input[type=password]").first.fill(PASSWORD)
+    page.locator("button[type=submit]").first.click()
+    page.wait_for_timeout(3000)
+    if not page.locator(".order-wiz").count():
+        page.goto(BASE + "/orders/new", wait_until="domcontentloaded")
+    page.wait_for_selector(".order-wiz", timeout=30000)
+    page.wait_for_timeout(600)
 
 
 with sync_playwright() as p:
